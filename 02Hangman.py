@@ -1,6 +1,7 @@
 import random
 import os
 
+#List of words
 easy_words = [
 "cat","dog","sun","moon","book","tree","fish","milk","cake","ball",
 "bird","rain","star","ship","frog","duck","fire","snow","road","hat",
@@ -31,6 +32,7 @@ expert_words = [
 "supercalifragilisticexpialidocious"
 ]
 
+#Stages of the man being hung
 def hangmanStage(wrong,guessedWord):
     print("|-----------")
     print("|       |   ")
@@ -87,7 +89,7 @@ while True:
     print("____________________________________________________________________________________")
     if hLevel<6 and hLevel>0:    
         if hLevel==1:
-            word = random.choice(easy_words)
+            word = random.choice(easy_words) #randomly picks a word from the desired list
             print("The hardness level: Easy")
             gameMode = "Short"
         elif hLevel==2:
@@ -107,7 +109,7 @@ while True:
             word = random.choice(random_words)
             print("The hardness level: Random")
             gameMode = "Random"
-        os.system("cls" if os.name == "nt" else "clear")
+        os.system("cls" if os.name == "nt" else "clear") #clears the terminal before start
 
     else:
         print("Wrong input, please input 1, 2, 3, 4 or 5.")
@@ -130,7 +132,7 @@ while True:
         print("Lives left:  ", 6-wrong, "/ 6")
         letterGuess = input("Please input the letter you want to guess:  ").lower()
 
-        if len(letterGuess) !=1 or not letterGuess.isalpha():    
+        if len(letterGuess) !=1 or not letterGuess.isalpha():   #to make sure the input is only 1 chaeacter an is a letter 
             print("Enter ONE letter only.")    
             continue
     
@@ -151,7 +153,7 @@ while True:
         if not letterFound:
             wrong = wrong + 1
         
-        os.system("cls" if os.name == "nt" else "clear")
+        os.system("cls" if os.name == "nt" else "clear") #cleans terminal every round
 
         print(gameMode)
         hangmanStage(wrong,guessedWord)
@@ -188,4 +190,3 @@ while True:
             break
         else:
             choice = input("Invalid input. Would you like to play again? Y/N ")
-
